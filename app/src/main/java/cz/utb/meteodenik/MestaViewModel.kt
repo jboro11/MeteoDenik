@@ -24,7 +24,7 @@ class PocasiException(val duvod: ChybaPocasi, cause: Throwable? = null) : Except
 
 class MestaViewModel(
     private val saved: SavedStateHandle,
-    private val repository: MestaRepository = PametovaMestaRepository()
+    private val repository: MestaRepository = SitovaMestaRepository()
 ) : ViewModel() {
     private val _stav = MutableStateFlow(MestaUiState(rozepsane = saved["vstup"] ?: ""))
     val stav: StateFlow<MestaUiState> = _stav.asStateFlow()
@@ -33,6 +33,7 @@ class MestaViewModel(
         viewModelScope.launch {
             repository.mesta.collect { seznam -> _stav.update { it.copy(mesta = seznam) } }
         }
+        obnovit()
     }
 
     fun zmenaVstupu(text: String) {

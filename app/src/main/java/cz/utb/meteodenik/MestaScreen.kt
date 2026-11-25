@@ -77,8 +77,12 @@ fun MestaScreen(
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(mesto.nazev, style = MaterialTheme.typography.titleMedium)
-                        Text(mesto.teplota?.let { stringResource(R.string.temperature, it) }
-                            ?: stringResource(R.string.missing_temperature))
+                        val teplotaText = mesto.teplota?.let { stringResource(R.string.temperature, it) }
+                            ?: stringResource(R.string.missing_temperature)
+                        val radek = mesto.stavPocasi?.let { stav ->
+                            stringResource(R.string.city_temperature, teplotaText, stringResource(stav.textRes()))
+                        } ?: teplotaText
+                        Text(radek)
                     }
                     TextButton(onClick = { odebrat(mesto.id) }) { Text(stringResource(R.string.remove_city)) }
                 }

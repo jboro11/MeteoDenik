@@ -11,7 +11,9 @@ interface MestaRepository {
     suspend fun obnovit()
 }
 
-class PametovaMestaRepository : MestaRepository {
+class SitovaMestaRepository(
+    private val api: MeteoApi = Sit.api
+) : MestaRepository {
     override val mesta = MutableStateFlow(vychoziMesta)
     private var dalsiId = 4
 
@@ -23,5 +25,20 @@ class PametovaMestaRepository : MestaRepository {
         mesta.update { seznam -> seznam.filterNot { it.id == id } }
     }
 
-    override suspend fun obnovit() = Unit
+    override suspend fun obnovit() {
+        val aktualni = mesta.value
+        val aktualizovano = aktualni.map { mesto ->
+            val lat = mesto.latitude ?: return@map mesto
+            val lon = mesto.longitude ?: return@map mesto
+            val zaznam = api.predpoved(lat, lon).toDomain()
+            mesto.copy(
+                teplota = zaznam.teplota,
+                vlhkost = zaznam.vlhkost,
+                vitr = zaznam.vitr,
+                stavPocasi = zaznam.stav,
+                casMereni = zaznam.casMereni
+            )
+        }
+        mesta.value = aktualizovano
+    }
 }
