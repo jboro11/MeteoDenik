@@ -16,11 +16,8 @@ data class MestaUiState(
     val duplicita: Boolean = false,
     val pridava: Boolean = false,
     val nacita: Boolean = false,
-    val chyba: ChybaPocasi? = null
+    val chyba: DuvodSelhani? = null
 )
-
-enum class ChybaPocasi { PRIPOJENI, TIMEOUT, HTTP, ODPOVED, NENALEZENO, OSTATNI }
-class PocasiException(val duvod: ChybaPocasi, cause: Throwable? = null) : Exception(cause)
 
 class MestaViewModel(
     private val saved: SavedStateHandle,
@@ -56,8 +53,6 @@ class MestaViewModel(
                 if (_stav.value.rozepsane == stav.rozepsane) zmenaVstupu("")
             } catch (chyba: CancellationException) {
                 throw chyba
-            } catch (chyba: PocasiException) {
-                _stav.update { it.copy(chyba = chyba.duvod) }
             } finally {
                 _stav.update { it.copy(pridava = false) }
             }
@@ -73,11 +68,10 @@ class MestaViewModel(
         _stav.update { it.copy(nacita = true, chyba = null) }
         viewModelScope.launch {
             try {
-                repository.obnovit()
+                val duvod = repository.obnovit()
+                _stav.update { it.copy(chyba = duvod) }
             } catch (chyba: CancellationException) {
                 throw chyba
-            } catch (chyba: PocasiException) {
-                _stav.update { it.copy(chyba = chyba.duvod) }
             } finally {
                 _stav.update { it.copy(nacita = false) }
             }

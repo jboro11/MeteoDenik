@@ -36,6 +36,14 @@
     <string name="detail_wind">Wind: %1$.1f km/h</string>
     <string name="detail_time">Measured at: %s</string>
     <string name="refresh">Refresh</string>
+    <string name="retry">Try again</string>
+    <string name="error_no_connection">No internet connection.</string>
+    <string name="error_timeout">Server timed out.</string>
+    <string name="error_bad_request">Invalid request to server.</string>
+    <string name="error_server">Server error occurred.</string>
+    <string name="error_invalid_response">Unexpected response format from server.</string>
+    <string name="error_network">Network error while loading data.</string>
+    <string name="error_unknown">Failed to load weather data.</string>
     <string name="reading_count">%1$s — %2$s</string>
     <plurals name="city_count">
         <item quantity="one">%d record</item>

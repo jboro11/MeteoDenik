@@ -39,8 +39,16 @@ class MainActivity : SledovanaAktivita() {
                     NavHost(navigace, startDestination = Prehled, modifier = Modifier.padding(insets)) {
                         composable<Prehled> {
                             MestaScreen(
-                                this@MainActivity, stav.mesta, stav.rozepsane, stav.duplicita,
-                                model::zmenaVstupu, model::pridat, model::odebrat,
+                                this@MainActivity,
+                                stav.mesta,
+                                stav.rozepsane,
+                                stav.duplicita,
+                                stav.nacita,
+                                stav.chyba,
+                                model::zmenaVstupu,
+                                model::pridat,
+                                model::odebrat,
+                                model::obnovit,
                                 detail = { id -> navigace.navigate(Detail(id)) { launchSingleTop = true } }
                             )
                         }

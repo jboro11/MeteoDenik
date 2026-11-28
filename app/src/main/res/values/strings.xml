@@ -36,6 +36,14 @@
     <string name="detail_wind">Vítr: %1$.1f km/h</string>
     <string name="detail_time">Čas měření: %s</string>
     <string name="refresh">Obnovit</string>
+    <string name="retry">Zkusit znovu</string>
+    <string name="error_no_connection">Chybí připojení k internetu.</string>
+    <string name="error_timeout">Server neodpovídá včas.</string>
+    <string name="error_bad_request">Neplatný požadavek na server.</string>
+    <string name="error_server">Chyba na straně serveru.</string>
+    <string name="error_invalid_response">Nečekaný formát odpovědi ze serveru.</string>
+    <string name="error_network">Chyba sítě při stahování dat.</string>
+    <string name="error_unknown">Nepodařilo se načíst počasí.</string>
     <string name="reading_count">%1$s — %2$s</string>
     <plurals name="city_count">
         <item quantity="one">%d záznam</item>

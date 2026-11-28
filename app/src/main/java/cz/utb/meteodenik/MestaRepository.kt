@@ -8,7 +8,7 @@ interface MestaRepository {
     val mesta: Flow<List<Mesto>>
     suspend fun pridat(nazev: String)
     suspend fun odebrat(id: Int)
-    suspend fun obnovit()
+    suspend fun obnovit(): DuvodSelhani?
 }
 
 class SitovaMestaRepository(
@@ -25,20 +25,29 @@ class SitovaMestaRepository(
         mesta.update { seznam -> seznam.filterNot { it.id == id } }
     }
 
-    override suspend fun obnovit() {
-        val aktualni = mesta.value
-        val aktualizovano = aktualni.map { mesto ->
+    override suspend fun obnovit(): DuvodSelhani? {
+        var prvniChyba: DuvodSelhani? = null
+        val aktualizovano = mesta.value.map { mesto ->
             val lat = mesto.latitude ?: return@map mesto
             val lon = mesto.longitude ?: return@map mesto
-            val zaznam = api.predpoved(lat, lon).toDomain()
-            mesto.copy(
-                teplota = zaznam.teplota,
-                vlhkost = zaznam.vlhkost,
-                vitr = zaznam.vitr,
-                stavPocasi = zaznam.stav,
-                casMereni = zaznam.casMereni
-            )
+            when (val vysledek = bezpecneVolani { api.predpoved(lat, lon).toDomain() }) {
+                is VysledekSite.Uspech -> {
+                    val zaznam = vysledek.data
+                    mesto.copy(
+                        teplota = zaznam.teplota,
+                        vlhkost = zaznam.vlhkost,
+                        vitr = zaznam.vitr,
+                        stavPocasi = zaznam.stav,
+                        casMereni = zaznam.casMereni
+                    )
+                }
+                is VysledekSite.Selhani -> {
+                    if (prvniChyba == null) prvniChyba = vysledek.duvod
+                    mesto
+                }
+            }
         }
         mesta.value = aktualizovano
+        return prvniChyba
     }
 }

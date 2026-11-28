@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -30,9 +31,12 @@ fun MestaScreen(
     mesta: List<Mesto>,
     rozepsane: String,
     duplicita: Boolean,
+    nacita: Boolean,
+    chyba: DuvodSelhani?,
     zmenaVstupu: (String) -> Unit,
     pridat: () -> Unit,
     odebrat: (Int) -> Unit,
+    obnovit: () -> Unit,
     detail: (Int) -> Unit,
     modifier: Modifier = Modifier,
     dalsiObsah: @Composable () -> Unit = {}
@@ -43,10 +47,37 @@ fun MestaScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text(
-                stringResource(R.string.reading_count, stringResource(R.string.title), pluralStringResource(R.plurals.city_count, mesta.size, mesta.size)),
-                style = MaterialTheme.typography.headlineSmall
-            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.reading_count, stringResource(R.string.title), pluralStringResource(R.plurals.city_count, mesta.size, mesta.size)),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f)
+                )
+                TextButton(onClick = obnovit, enabled = !nacita) {
+                    Text(stringResource(R.string.refresh))
+                }
+            }
+        }
+        if (nacita) {
+            item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+        }
+        if (chyba != null) {
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            stringResource(chyba.textProUzivatele()),
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = obnovit) { Text(stringResource(R.string.retry)) }
+                    }
+                }
+            }
         }
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
