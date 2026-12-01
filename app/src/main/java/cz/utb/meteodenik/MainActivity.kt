@@ -3,35 +3,31 @@ package cz.utb.meteodenik
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.createSavedStateHandle
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.serialization.Serializable
 
 @Serializable private data object Prehled
 @Serializable private data class Detail(val id: Int)
 
+@AndroidEntryPoint
 class MainActivity : SledovanaAktivita() {
-    private val model: MestaViewModel by viewModels {
-        viewModelFactory { initializer { MestaViewModel(createSavedStateHandle()) } }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val model: MestaViewModel = hiltViewModel()
             val stav by model.stav.collectAsStateWithLifecycle()
             val navigace = rememberNavController()
             MeteoTheme {

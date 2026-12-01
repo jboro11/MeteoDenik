@@ -3,12 +3,14 @@ package cz.utb.meteodenik
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 data class MestaUiState(
     val mesta: List<Mesto> = emptyList(),
@@ -19,9 +21,10 @@ data class MestaUiState(
     val chyba: DuvodSelhani? = null
 )
 
-class MestaViewModel(
+@HiltViewModel
+class MestaViewModel @Inject constructor(
     private val saved: SavedStateHandle,
-    private val repository: MestaRepository = SitovaMestaRepository()
+    private val repository: MestaRepository
 ) : ViewModel() {
     private val _stav = MutableStateFlow(MestaUiState(rozepsane = saved["vstup"] ?: ""))
     val stav: StateFlow<MestaUiState> = _stav.asStateFlow()
