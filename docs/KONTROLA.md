@@ -9,3 +9,4 @@
 | [07](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-07) | Zkontrolovat vizitku ve světlém i tmavém režimu, přidávání a mazání měst a kontrolu duplicit. |
 | [08](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-08) | Po otočení zachovat rozepsaný vstup a detail. Ověřit návrat a dvojklik na město. |
 | [11](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-11) | Ověřit načtení teploty z Open-Meteo v Network Inspectoru a doložit 3 chyby s Logcatem. |
+| [12](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-12) | Ověřit uložení v Database Inspectoru, režim letadlo po restartu a ./gradlew test. |

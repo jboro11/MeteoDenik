@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -21,43 +23,62 @@ data class MestaUiState(
     val chyba: DuvodSelhani? = null
 )
 
+private data class AkceStav(
+    val rozepsane: String = "",
+    val duplicita: Boolean = false,
+    val pridava: Boolean = false,
+    val nacita: Boolean = false,
+    val chyba: DuvodSelhani? = null
+)
+
 @HiltViewModel
 class MestaViewModel @Inject constructor(
     private val saved: SavedStateHandle,
     private val repository: MestaRepository
 ) : ViewModel() {
-    private val _stav = MutableStateFlow(MestaUiState(rozepsane = saved["vstup"] ?: ""))
-    val stav: StateFlow<MestaUiState> = _stav.asStateFlow()
+    private val akce = MutableStateFlow(AkceStav(rozepsane = saved["vstup"] ?: ""))
+
+    val stav: StateFlow<MestaUiState> = combine(repository.sleduj(), akce) { mesta, akce ->
+        MestaUiState(
+            mesta = mesta,
+            rozepsane = akce.rozepsane,
+            duplicita = akce.duplicita,
+            pridava = akce.pridava,
+            nacita = akce.nacita,
+            chyba = akce.chyba
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = MestaUiState(rozepsane = saved["vstup"] ?: "")
+    )
 
     init {
-        viewModelScope.launch {
-            repository.mesta.collect { seznam -> _stav.update { it.copy(mesta = seznam) } }
-        }
         obnovit()
     }
 
     fun zmenaVstupu(text: String) {
         saved["vstup"] = text
-        _stav.update { it.copy(rozepsane = text, duplicita = false) }
+        akce.update { it.copy(rozepsane = text, duplicita = false) }
     }
 
     fun pridat() {
-        val stav = _stav.value
-        val nazev = stav.rozepsane.trim()
-        if (nazev.isEmpty() || stav.pridava) return
-        if (stav.mesta.any { it.nazev.equals(nazev, ignoreCase = true) }) {
-            _stav.update { it.copy(duplicita = true) }
+        val aktualni = stav.value
+        val nazev = aktualni.rozepsane.trim()
+        if (nazev.isEmpty() || aktualni.pridava) return
+        if (aktualni.mesta.any { it.nazev.equals(nazev, ignoreCase = true) }) {
+            akce.update { it.copy(duplicita = true) }
             return
         }
-        _stav.update { it.copy(pridava = true, chyba = null) }
+        akce.update { it.copy(pridava = true, chyba = null) }
         viewModelScope.launch {
             try {
                 repository.pridat(nazev)
-                if (_stav.value.rozepsane == stav.rozepsane) zmenaVstupu("")
+                if (akce.value.rozepsane == aktualni.rozepsane) zmenaVstupu("")
             } catch (chyba: CancellationException) {
                 throw chyba
             } finally {
-                _stav.update { it.copy(pridava = false) }
+                akce.update { it.copy(pridava = false) }
             }
         }
     }
@@ -67,16 +88,16 @@ class MestaViewModel @Inject constructor(
     }
 
     fun obnovit() {
-        if (_stav.value.nacita) return
-        _stav.update { it.copy(nacita = true, chyba = null) }
+        if (akce.value.nacita) return
+        akce.update { it.copy(nacita = true, chyba = null) }
         viewModelScope.launch {
             try {
                 val duvod = repository.obnovit()
-                _stav.update { it.copy(chyba = duvod) }
+                akce.update { it.copy(chyba = duvod) }
             } catch (chyba: CancellationException) {
                 throw chyba
             } finally {
-                _stav.update { it.copy(nacita = false) }
+                akce.update { it.copy(nacita = false) }
             }
         }
     }

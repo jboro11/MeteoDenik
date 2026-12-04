@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 interface MestaRepository {
-    val mesta: Flow<List<Mesto>>
+    fun sleduj(): Flow<List<Mesto>>
     suspend fun pridat(nazev: String)
     suspend fun odebrat(id: Int)
     suspend fun obnovit(): DuvodSelhani?
@@ -18,7 +18,7 @@ class RoomMestaRepository @Inject constructor(
     private val dao: MestoDao,
     private val api: MeteoApi
 ) : MestaRepository {
-    override val mesta: Flow<List<Mesto>> = dao.sledujVse().map { seznam ->
+    override fun sleduj(): Flow<List<Mesto>> = dao.sledujVse().map { seznam ->
         seznam.map { it.toDomain() }
     }
 
