@@ -10,3 +10,4 @@
 | [08](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-08) | Po otočení zachovat rozepsaný vstup a detail. Ověřit návrat a dvojklik na město. |
 | [11](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-11) | Ověřit načtení teploty z Open-Meteo v Network Inspectoru a doložit 3 chyby s Logcatem. |
 | [12](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-12) | Ověřit uložení v Database Inspectoru, režim letadlo po restartu a ./gradlew test. |
+| [09](https://www.michalmiklas.cz/vyuka/mobilni-technologie/#cviceni-09) | Ověřit scrollování při načítání historie, vlákna v Logcatu a stav ENQUEUED v Background Task Inspectoru. |

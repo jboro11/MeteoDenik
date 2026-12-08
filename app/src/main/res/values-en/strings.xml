@@ -46,6 +46,8 @@
     <string name="error_unknown">Failed to load weather data.</string>
     <string name="history_load">Load history</string>
     <string name="history_error">Error: %s</string>
+    <string name="history_schedule">Schedule update</string>
+    <string name="history_work_state">Work state: %s</string>
     <string name="reading_count">%1$s — %2$s</string>
     <plurals name="city_count">
         <item quantity="one">%d record</item>

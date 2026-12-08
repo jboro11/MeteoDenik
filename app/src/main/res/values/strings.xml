@@ -46,6 +46,8 @@
     <string name="error_unknown">Nepodařilo se načíst počasí.</string>
     <string name="history_load">Načti historii</string>
     <string name="history_error">Chyba: %s</string>
+    <string name="history_schedule">Naplánovat aktualizaci</string>
+    <string name="history_work_state">Stav úlohy: %s</string>
     <string name="reading_count">%1$s — %2$s</string>
     <plurals name="city_count">
         <item quantity="one">%d záznam</item>
