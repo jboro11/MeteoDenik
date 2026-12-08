@@ -44,6 +44,8 @@
     <string name="error_invalid_response">Unexpected response format from server.</string>
     <string name="error_network">Network error while loading data.</string>
     <string name="error_unknown">Failed to load weather data.</string>
+    <string name="history_load">Load history</string>
+    <string name="history_error">Error: %s</string>
     <string name="reading_count">%1$s — %2$s</string>
     <plurals name="city_count">
         <item quantity="one">%d record</item>

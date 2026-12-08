@@ -15,6 +15,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import cz.utb.meteodenik.ui.mesta.HistorieSekce
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.serialization.Serializable
 
@@ -45,7 +46,8 @@ class MainActivity : SledovanaAktivita() {
                                 model::pridat,
                                 model::odebrat,
                                 model::obnovit,
-                                detail = { id -> navigace.navigate(Detail(id)) { launchSingleTop = true } }
+                                detail = { id -> navigace.navigate(Detail(id)) { launchSingleTop = true } },
+                                dalsiObsah = { HistorieSekce() }
                             )
                         }
                         composable<Detail> { zaznam ->

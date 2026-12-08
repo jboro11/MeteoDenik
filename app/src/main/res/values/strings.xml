@@ -44,6 +44,8 @@
     <string name="error_invalid_response">Nečekaný formát odpovědi ze serveru.</string>
     <string name="error_network">Chyba sítě při stahování dat.</string>
     <string name="error_unknown">Nepodařilo se načíst počasí.</string>
+    <string name="history_load">Načti historii</string>
+    <string name="history_error">Chyba: %s</string>
     <string name="reading_count">%1$s — %2$s</string>
     <plurals name="city_count">
         <item quantity="one">%d záznam</item>
